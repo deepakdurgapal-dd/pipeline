@@ -1,1 +1,76 @@
+pipeline {
+    agent any
+    
+    environment {
+        name = "deepak"
+    }
+    parameters {
+        string(name: "person", defaultValue: "deepak", description: "my name is dd")
+        booleanParam(name: "isMale", defaultValue: "true", description: "")
+        choice(name: "City", choices: ["Delhi","Mumbai","Pune"], description: "")
+
+    }
+
+    stages {
+        stage('command') {
+            steps {
+                sh '''
+                date
+                ls
+                pwd
+                cal 2021
+                '''
+            }
+        }
+        stage('environment variables') {
+        environment {
+        username = "hulk"
+    }
+            steps {
+                sh 'echo "$BUILD_ID"'
+                sh "echo $person"
+            }
+        }
+        stage('deploy-on-test') {
+        environment {
+        username = "spiderman"
+    }
+            steps {
+                echo 'deploy on test'
+                sh "echo $username"
+            }
+        }
+        stage('deploy-on-prod') {
+            steps {
+                echo 'Deploy on production'
+            }
+        }
+        stage('continue') {
+            input {
+            message "should we continue"
+            ok "Yes we should"
+            }
+            steps {
+                echo 'Deploy on production'
+            }
+        }
+        stage('deploy-on-prod-last') {
+            steps {
+                echo 'Deploy on productioncction'
+            }
+        }
+    }
+post { 
+        always { 
+            echo 'I will always say Hello again!'
+        }
+        failure {
+            echo "failure"
+        }
+        success {
+            echo "success"
+            echo "$isMale"
+        }
+    }
+}
 
